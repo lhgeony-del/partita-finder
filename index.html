@@ -17,6 +17,7 @@
 }
 * { box-sizing: border-box; }
 html, body { margin: 0; background: #fff; }
+body { display: flow-root; }
 body { color: var(--text); font-family: var(--sans); font-size: 14px; line-height: 1.6; letter-spacing: -0.005em; word-break: keep-all; -webkit-font-smoothing: antialiased; }
 button, select, input { font: inherit; color: inherit; letter-spacing: inherit; }
 .wrap { max-width: 1440px; margin: 0 auto; padding: 24px 20px 48px; display: flex; flex-direction: column; gap: 20px; }
@@ -246,7 +247,7 @@ button, select, input { font: inherit; color: inherit; letter-spacing: inherit; 
   // Tell the embedding page (아임웹 code widget) how tall this page is, so the iframe needs no inner scrollbar.
   const postHeight = () => {
     if (window.parent === window) return;
-    window.parent.postMessage({ type: 'partita-finder-height', height: document.documentElement.scrollHeight }, '*');
+    window.parent.postMessage({ type: 'partita-finder-height', height: Math.ceil(document.body.getBoundingClientRect().height) }, '*');
   };
   new ResizeObserver(postHeight).observe(document.body);
 
