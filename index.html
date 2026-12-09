@@ -250,6 +250,9 @@ button, select, input { font: inherit; color: inherit; letter-spacing: inherit; 
     window.parent.postMessage({ type: 'partita-finder-height', height: Math.ceil(document.body.getBoundingClientRect().height) }, '*');
   };
   new ResizeObserver(postHeight).observe(document.body);
+  // 아임웹은 코드 위젯 스크립트를 늦게 실행할 수 있어, 첫 높이 신호를 몇 번 더 보낸다.
+  window.addEventListener('load', postHeight);
+  [500, 1500, 3000].forEach((ms) => setTimeout(postHeight, ms));
 
   document.getElementById('q').addEventListener('input', (e) => { state = { ...state, q: e.target.value }; render(); });
   document.getElementById('sort').addEventListener('change', (e) => { state = { ...state, sort: e.target.value }; render(); });
